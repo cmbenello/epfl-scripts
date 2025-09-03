@@ -1,0 +1,38 @@
+[global]
+name=gds-test
+xfer_type=0
+#IO type, rw=read, rw=write, rw=randread, rw=randwrite
+rw=read
+#block size, for variable block size can specify range e.g. bs=1M:4M:1M, (1M : start block size, 4M : end block size, 1M :steps in which size is varied)
+bs=2M
+#file-size
+size=16G
+#secs
+runtime=30
+#use 1 for enabling verification
+do_verify=0
+#skip cufile buffer registration, ignored in cpu mode
+skip_bufregister=0
+#set up NVlinks, recommended if p2p traffic is cross node
+enable_nvlinks=0
+#use random seed
+random_seed=0
+#fill request buffer with random data
+fill_random=0
+#refill io buffer after every write
+refill_buffer=0
+#use random offsets which are not page-aligned
+unaligned_random=0
+#file offset to start read/write from
+start_offset=0
+
+[job41]
+#numa node
+numa_node=4
+#gpu device index (check nvidia-smi)
+gpu_dev_id=1
+#For Xfer mode 6, num_threads will be used as batch_size
+num_threads=8
+#enable either directory or filename or url
+directory=/nvme4/benello/temp
+
